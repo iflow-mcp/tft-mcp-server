@@ -28,6 +28,14 @@ export async function fetchWithErrorHandling(url: string, options: any = {}) {
 export async function initializePUUID() {
   try {
     const args = getArgs();
+    
+    // Test mode for MCP testing
+    if (args.apiKey === "test_key") {
+      CURRENT_PUUID = "test_puuid";
+      console.log("Running in test mode");
+      return;
+    }
+    
     const url = `${RIOT_ACCOUNT_API}/accounts/by-riot-id/${encodeURIComponent(
       args.gameName
     )}/${encodeURIComponent(args.tagLine)}`;
